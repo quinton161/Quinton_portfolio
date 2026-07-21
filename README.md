@@ -1,42 +1,40 @@
-# 3D Portfolio Website
+# Quinton Ndlovu — 3D Portfolio
 
-This repository contains the source code for a personal 3D portfolio built with React, TypeScript, Three.js, React Three Fiber, and GSAP. It includes animated page sections, a character scene, custom cursor interactions, and smooth transitions designed for a modern portfolio experience.
+Personal 3D portfolio website built with React, TypeScript, Three.js, React Three Fiber, and GSAP. Features animated sections, a 3D character scene, custom cursor interactions, a project carousel, and smooth scroll-driven transitions.
 
-Live site: [https://akashrmalhotra.netlify.app/](https://akashrmalhotra.netlify.app/)
+**Live site:** [quintonndlovu.tech](https://quintonndlovu.tech)  
+**GitHub:** [github.com/quinton161](https://github.com/quinton161)  
+**LinkedIn:** [linkedin.com/in/quinton-ndlovu-40b559341](https://www.linkedin.com/in/quinton-ndlovu-40b559341)
 
-![Portfolio Preview](public/images/preview1.png)
+---
 
-## Table of Contents
+## About
 
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-- [Project Structure](#project-structure)
-- [Getting Started](#getting-started)
-- [Available Scripts](#available-scripts)
-- [GSAP License Note](#gsap-license-note)
-- [Customization Guide](#customization-guide)
-- [Troubleshooting](#troubleshooting)
-- [Deployment](#deployment)
-- [License](#license)
+I'm Quinton Ndlovu, a full-stack developer building fast, responsive web apps with React, TypeScript, and Next.js. Based in Victoria Falls, Zimbabwe — available for remote work worldwide.
 
-## Features
+---
 
-- Responsive one-page portfolio layout with reusable section components.
-- 3D character scene rendering powered by React Three Fiber and Three.js.
-- GSAP-powered animations and transitions for interactive storytelling.
-- Custom cursor, hover interactions, and scroll-driven visual effects.
-- Organized component architecture with dedicated utilities and style modules.
+## Featured Projects
+
+| Project | Description |
+|---|---|
+| **Uncommon Attendance** | React + Convex real-time team time-tracking app deployed on Vercel |
+| **Suburbia Skates** | Skateboarding brand & store built with Next.js |
+| **Bakers Inn** | Bakery brand website with modern UI |
+| **Africa Boxing Hub** | Sports & events platform |
+| **Scrubworx Cleaning** | Cleaning services business site |
+| **TechConnect** | Tech community platform |
+
+---
 
 ## Tech Stack
 
 ### Core
-
 - React 18
 - TypeScript
 - Vite
 
-### Animation and 3D
-
+### Animation & 3D
 - GSAP + `@gsap/react`
 - Three.js
 - `@react-three/fiber`
@@ -46,130 +44,92 @@ Live site: [https://akashrmalhotra.netlify.app/](https://akashrmalhotra.netlify.
 - `@react-three/rapier`
 
 ### Supporting Libraries
-
 - `react-icons`
 - `react-fast-marquee`
 - `@vercel/analytics`
+
+---
 
 ## Project Structure
 
 ```text
 .
-├── public/                    # Static assets
+├── public/
+│   ├── images/            # Project screenshots and assets
+│   └── models/            # 3D character model
 ├── src/
-│   ├── assets/                # Local media/assets
 │   ├── components/
-│   │   ├── Character/         # 3D scene + character logic/utilities
-│   │   ├── styles/            # Section/component CSS files
+│   │   ├── Character/     # 3D scene + character logic
+│   │   ├── styles/        # Per-component CSS
 │   │   ├── About.tsx
 │   │   ├── Career.tsx
 │   │   ├── Contact.tsx
 │   │   ├── Landing.tsx
-│   │   ├── MainContainer.tsx  # Main page composition
+│   │   ├── MainContainer.tsx
 │   │   ├── Navbar.tsx
 │   │   ├── TechStack.tsx
 │   │   ├── WhatIDo.tsx
 │   │   └── Work.tsx
-│   ├── context/               # Global providers (loading state, etc.)
-│   ├── data/                  # Static data/content definitions
+│   ├── context/           # Global providers (loading state)
+│   ├── data/              # Static data definitions
 │   ├── App.tsx
 │   └── main.tsx
 ├── package.json
 └── vite.config.ts
 ```
 
+---
+
 ## Getting Started
 
 ### Prerequisites
-
-- Node.js 18+ (recommended)
-- npm 9+ (or compatible)
+- Node.js 18+
+- npm 9+
 
 ### Installation
 
-1. Clone the repository:
-
+1. Clone the repo:
    ```bash
-   git clone <your-repository-url>
-   cd 3d-portfolio
+   git clone https://github.com/quinton161/Quinton_portfolio.git
+   cd Quinton_portfolio
    ```
 
 2. Install dependencies:
-
    ```bash
    npm install
    ```
 
-3. Start the local development server:
-
+3. Start the dev server:
    ```bash
    npm run dev
    ```
 
 4. Open the URL shown in the terminal (typically `http://localhost:5173`).
 
+---
+
 ## Available Scripts
 
-- `npm run dev`  
-  Starts Vite dev server and exposes host for local network testing.
+| Script | Description |
+|---|---|
+| `npm run dev` | Start Vite dev server with host exposed |
+| `npm run build` | Type-check and build production bundle |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint across the project |
 
-- `npm run build`  
-  Type-checks and builds a production-ready bundle.
-
-- `npm run preview`  
-  Serves the production build locally for verification.
-
-- `npm run lint`  
-  Runs ESLint checks across the project.
-
-## GSAP License Note
-
-This project uses the standard `gsap` package, including bonus plugins now available in the core package.
-
-- Install dependencies with `npm install`.
-- If migrating from older setups, remove `gsap-trial` from your project.
-
-Read official installation guidance here: [GSAP Installation Docs](https://gsap.com/docs/v3/Installation/)
-
-## Customization Guide
-
-You can adapt this portfolio to your own profile by updating the following areas:
-
-- **Content sections**: Edit files in `src/components/` such as `About.tsx`, `Career.tsx`, `WhatIDo.tsx`, and `Work.tsx`.
-- **Data source**: Update static values in files under `src/data/`.
-- **Styling**: Modify component styles in `src/components/styles/` and global styles in `src/index.css` / `src/App.css`.
-- **3D scene behavior**: Adjust scene logic in `src/components/Character/` and related utilities.
-- **Animations**: Tweak GSAP utilities under `src/components/utils/`.
-
-## Troubleshooting
-
-- **Blank screen in development**  
-  Check browser console for module import errors and verify all dependencies are installed.
-
-- **3D performance issues on low-end devices**  
-  Reduce scene complexity and post-processing effects in the character/scene utilities.
-
-- **GSAP plugin errors**  
-  Ensure you have the correct plugin package and license configuration for your target environment.
-
-- **TypeScript build failures**  
-  Run `npm run build` and address reported type errors before deploying.
+---
 
 ## Deployment
 
-1. Create a production build:
+Deployed on **Vercel** with automatic deployments on push to `main`.
 
-   ```bash
-   npm run build
-   ```
+```bash
+npm run build   # generates dist/
+```
 
-2. Validate locally:
+Custom domain: `quintonndlovu.tech`
 
-   ```bash
-   npm run preview
-   ```
-
-3. Deploy the generated `dist/` folder to your hosting provider (for example Vercel, Netlify, or Cloudflare Pages).
+---
 
 ## License
 
