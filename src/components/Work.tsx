@@ -1,7 +1,7 @@
-import { useState, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import "./styles/Work.css";
-import WorkImage from "./WorkImage";
-import { MdArrowBack, MdArrowForward } from "react-icons/md";
+import { gsap } from "gsap";
+import { MdArrowBack, MdArrowForward, MdArrowOutward } from "react-icons/md";
 
 const projects = [
   {
@@ -48,32 +48,71 @@ const projects = [
   },
 ];
 
+const CARD_OFFSET = 390; // horizontal distance between card centers (px)
+
+const getProps = (absOffset: number) => ({
+  scale:   absOffset === 0 ? 1       : absOffset === 1 ? 0.82  : 0.68,
+  opacity: absOffset === 0 ? 1       : absOffset === 1 ? 0.45  : absOffset === 2 ? 0.12 : 0,
+  zIndex:  projects.length - absOffset,
+  rotateY: 0, // set per-card below
+});
 
 const Work = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [isAnimating, setIsAnimating] = useState(false);
+  const [isAnimating, setIsAnimating]   = useState(false);
+  const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
 
-  const goToSlide = useCallback(
-    (index: number) => {
-      if (isAnimating) return;
-      setIsAnimating(true);
-      setCurrentIndex(index);
-      setTimeout(() => setIsAnimating(false), 500);
-    },
-    [isAnimating]
-  );
+  const animateToIndex = useCallback((newIndex: number) => {
+    cardsRef.current.forEach((card, i) => {
+      if (!card) return;
+      const offset    = i - newIndex;
+      const absOffset = Math.abs(offset);
+      const props     = getProps(absOffset);
 
-  const goToPrev = useCallback(() => {
-    const newIndex =
-      currentIndex === 0 ? projects.length - 1 : currentIndex - 1;
-    goToSlide(newIndex);
-  }, [currentIndex, goToSlide]);
+      gsap.to(card, {
+        x:       offset * CARD_OFFSET,
+        rotateY: offset * -8,
+        scale:   props.scale,
+        opacity: props.opacity,
+        zIndex:  props.zIndex,
+        duration: 0.8,
+        ease: "expo.out",
+        onComplete: i === newIndex ? () => setIsAnimating(false) : undefined,
+      });
+    });
+  }, []);
 
-  const goToNext = useCallback(() => {
-    const newIndex =
-      currentIndex === projects.length - 1 ? 0 : currentIndex + 1;
-    goToSlide(newIndex);
-  }, [currentIndex, goToSlide]);
+  // Set initial positions instantly on mount
+  useEffect(() => {
+    cardsRef.current.forEach((card, i) => {
+      if (!card) return;
+      const offset    = i;
+      const absOffset = Math.abs(offset);
+      const props     = getProps(absOffset);
+      gsap.set(card, {
+        x:       offset * CARD_OFFSET,
+        rotateY: offset * -8,
+        scale:   props.scale,
+        opacity: props.opacity,
+        zIndex:  props.zIndex,
+      });
+    });
+  }, []);
+
+  const navigate = useCallback((dir: number) => {
+    if (isAnimating) return;
+    setIsAnimating(true);
+    const newIndex = (currentIndex + dir + projects.length) % projects.length;
+    setCurrentIndex(newIndex);
+    animateToIndex(newIndex);
+  }, [currentIndex, isAnimating, animateToIndex]);
+
+  const goToIndex = useCallback((i: number) => {
+    if (isAnimating || i === currentIndex) return;
+    setIsAnimating(true);
+    setCurrentIndex(i);
+    animateToIndex(i);
+  }, [currentIndex, isAnimating, animateToIndex]);
 
   return (
     <div className="work-section" id="work">
@@ -82,77 +121,78 @@ const Work = () => {
           My <span>Work</span>
         </h2>
 
-        <div className="carousel-wrapper">
-          {/* Navigation Arrows */}
+        <div className="work-carousel-outer">
+          {/* Left arrow */}
           <button
-            className="carousel-arrow carousel-arrow-left"
-            onClick={goToPrev}
+            className="work-arrow work-arrow-left"
+            onClick={() => navigate(-1)}
             aria-label="Previous project"
             data-cursor="disable"
           >
             <MdArrowBack />
           </button>
+
+          {/* 3D Stage */}
+          <div className="work-stage">
+            {projects.map((project, index) => (
+              <div
+                key={index}
+                ref={(el) => { cardsRef.current[index] = el; }}
+                className={`work-card ${index === currentIndex ? "work-card-active" : ""}`}
+                onClick={() => goToIndex(index)}
+              >
+                {/* Image */}
+                <div className="work-card-img">
+                  <img src={project.image} alt={project.title} />
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="work-card-visit"
+                    data-cursor="disable"
+                    onClick={(e) => e.stopPropagation()}
+                    aria-label={`Visit ${project.title}`}
+                  >
+                    <MdArrowOutward />
+                  </a>
+                </div>
+
+                {/* Info */}
+                <div className="work-card-body">
+                  <span className="work-card-num">0{index + 1}</span>
+                  <h3 className="work-card-title">{project.title}</h3>
+                  <p className="work-card-cat">{project.category}</p>
+                  <div className="work-card-tools">
+                    <span>Tools &amp; Stack</span>
+                    <p>{project.tools}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Right arrow */}
           <button
-            className="carousel-arrow carousel-arrow-right"
-            onClick={goToNext}
+            className="work-arrow work-arrow-right"
+            onClick={() => navigate(1)}
             aria-label="Next project"
             data-cursor="disable"
           >
             <MdArrowForward />
           </button>
+        </div>
 
-          {/* Slides */}
-          <div className="carousel-track-container">
-            <div
-              className="carousel-track"
-              style={{
-                transform: `translateX(-${currentIndex * 100}%)`,
-              }}
-            >
-              {projects.map((project, index) => (
-                <div className="carousel-slide" key={index}>
-                  <div className="carousel-content">
-                    <div className="carousel-info">
-                      <div className="carousel-number">
-                        <h3>0{index + 1}</h3>
-                      </div>
-                      <div className="carousel-details">
-                        <h4>{project.title}</h4>
-                        <p className="carousel-category">
-                          {project.category}
-                        </p>
-                        <div className="carousel-tools">
-                          <span className="tools-label">Tools & Features</span>
-                          <p>{project.tools}</p>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="carousel-image-wrapper">
-                      <WorkImage
-                        image={project.image}
-                        alt={project.title}
-                        link={project.link}
-                      />
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Dot Indicators */}
-          <div className="carousel-dots">
-            {projects.map((_, index) => (
-              <button
-                key={index}
-                className={`carousel-dot ${index === currentIndex ? "carousel-dot-active" : ""
-                  }`}
-                onClick={() => goToSlide(index)}
-                aria-label={`Go to project ${index + 1}`}
-                data-cursor="disable"
-              />
-            ))}
-          </div>
+        {/* Dot indicators */}
+        <div className="work-dots">
+          {projects.map((_, i) => (
+            <button
+              key={i}
+              className={`work-dot ${i === currentIndex ? "work-dot-active" : ""}`}
+              onClick={() => goToIndex(i)}
+              data-cursor="disable"
+              aria-label={`Go to project ${i + 1}`}
+            />
+          ))}
         </div>
       </div>
     </div>
