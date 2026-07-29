@@ -70,6 +70,17 @@ const Navbar = () => {
               <HoverLinks text="CONTACT" />
             </a>
           </li>
+          <li>
+            <a
+              href="/resume/Quinton_Ndlovu_Resume.docx"
+              download="Quinton_Ndlovu_Resume.docx"
+              target="_blank"
+              rel="noreferrer"
+              data-cursor="disable"
+            >
+              <HoverLinks text="RESUME" />
+            </a>
+          </li>
         </ul>
       </div>
 
