@@ -1,4 +1,5 @@
-import { MdArrowOutward, MdCopyright } from "react-icons/md";
+import { MdArrowOutward } from "react-icons/md";
+import ContactForm from "./ContactForm";
 import "./styles/Contact.css";
 
 const Contact = () => {
@@ -6,6 +7,7 @@ const Contact = () => {
     <div className="contact-section section-container" id="contact">
       <div className="contact-container">
         <h3>Contact</h3>
+        <ContactForm />
         <div className="contact-flex">
           <div className="contact-box">
             <h4>Connect</h4>
@@ -51,14 +53,6 @@ const Contact = () => {
             >
               LinkedIn <MdArrowOutward />
             </a>
-          </div>
-          <div className="contact-box">
-            <h2>
-              Designed and Developed <br /> by <span>Quinton Ndlovu</span>
-            </h2>
-            <h5>
-              <MdCopyright /> 2026
-            </h5>
           </div>
         </div>
       </div>

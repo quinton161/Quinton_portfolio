@@ -23,6 +23,35 @@
   color: var(--accentColor);
 }
 
+.about-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+a.about-cv {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50px;
+  padding: 12px 26px;
+  transition: border-color 0.3s;
+}
+
+a.about-cv:hover {
+  border-color: var(--accentColor);
+}
+
+.about-socials {
+  display: flex;
+  gap: 20px;
+  font-size: 24px;
+}
+
 .about-me p {
   font-size: 33px;
   font-weight: 600;

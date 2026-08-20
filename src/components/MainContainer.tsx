@@ -1,8 +1,12 @@
 import { lazy, PropsWithChildren, Suspense, useEffect, useState } from "react";
 import About from "./About";
+import Blog from "./Blog";
 import Career from "./Career";
+import Certifications from "./Certifications";
 import Contact from "./Contact";
+import Currently from "./Currently";
 import Cursor from "./Cursor";
+import Footer from "./Footer";
 import Landing from "./Landing";
 import Navbar from "./Navbar";
 import SocialIcons from "./SocialIcons";
@@ -41,14 +45,18 @@ const MainContainer = ({ children }: PropsWithChildren) => {
             <Landing>{!isDesktopView && children}</Landing>
             <About />
             <WhatIDo />
-            <Career />
-            <Work />
             {isDesktopView && (
               <Suspense fallback={<div>Loading....</div>}>
                 <TechStack />
               </Suspense>
             )}
+            <Work />
+            <Career />
+            <Certifications />
+            <Currently />
+            <Blog />
             <Contact />
+            <Footer />
           </div>
         </div>
       </div>
