@@ -1,0 +1,60 @@
+.currently-section {
+  margin: auto;
+  padding: 40px 0 100px;
+  position: relative;
+  z-index: 2;
+  background-color: var(--backgroundColor);
+}
+
+.currently-section h2 {
+  font-size: 70px;
+  font-weight: 500;
+  margin: 0 0 60px;
+}
+
+.currently-section h2 span {
+  color: var(--accentColor);
+}
+
+.currently-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.currently-card h3 {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accentColor);
+  font-weight: 500;
+}
+
+.currently-card h4 {
+  margin: 16px 0 12px;
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.currently-card p {
+  margin: 0;
+  font-weight: 300;
+  opacity: 0.7;
+  line-height: 1.5;
+}
+
+@media only screen and (max-width: 900px) {
+  .currently-section {
+    padding: 50px 0;
+  }
+
+  .currently-section h2 {
+    font-size: 40px;
+    margin-bottom: 32px;
+  }
+
+  .currently-grid {
+    grid-template-columns: 1fr;
+  }
+}

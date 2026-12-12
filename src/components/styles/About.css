@@ -30,6 +30,21 @@
   letter-spacing: 1px;
 }
 
+.about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.about-socials {
+  display: flex;
+  gap: 20px;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
 @media only screen and (min-width: 600px) {
   .about-section {
     justify-content: center;

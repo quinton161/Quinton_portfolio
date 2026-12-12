@@ -3,7 +3,8 @@
   max-width: var(--cMaxWidth);
   width: var(--cWidth);
   justify-content: space-between;
-  padding: 20px 0px;
+  align-items: center;
+  padding: 18px 0px;
   margin-bottom: -100px;
   box-sizing: border-box;
   position: fixed;
@@ -81,3 +82,8 @@
     font-size: 18px;
   }
 }
+
+.recruiter-nav { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 100; display: flex; align-items: center; justify-content: space-between; gap: 24px; width: min(1120px, calc(100% - 32px)); padding: 15px 24px; box-sizing: border-box; border: 1px solid var(--borderColor); border-radius: 16px; background: rgba(5,7,12,.94); backdrop-filter: blur(16px); }
+.recruiter-nav-links { display: flex; gap: clamp(12px, 3vw, 32px); align-items: center; font-size: 13px; }
+.recruiter-nav a:focus-visible { outline: 2px solid var(--accentColor); outline-offset: 5px; }
+@media(max-width:600px) { .recruiter-nav { gap: 10px; padding: 12px; } .recruiter-nav-links { gap: 12px; font-size: 11px; overflow-x: auto; white-space: nowrap; } }

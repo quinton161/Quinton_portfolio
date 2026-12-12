@@ -1,0 +1,79 @@
+.certs-section {
+  margin: auto;
+  padding: 100px 0;
+  position: relative;
+  z-index: 2;
+  background-color: var(--backgroundColor);
+}
+
+.certs-section h2 {
+  font-size: 70px;
+  font-weight: 500;
+  margin: 0 0 60px;
+}
+
+.certs-section h2 span {
+  color: var(--accentColor);
+}
+
+.certs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.cert-card {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 32px 28px;
+  position: relative;
+}
+
+.cert-year {
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accentColor);
+}
+
+.cert-card h3 {
+  margin: 12px 0 8px;
+  font-size: 26px;
+  font-weight: 500;
+}
+
+.cert-card p {
+  margin: 0;
+  opacity: 0.55;
+  font-weight: 300;
+}
+
+.cert-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--accentColor);
+  text-decoration: none;
+  font-weight: 400;
+  transition: opacity 0.3s ease;
+}
+
+.cert-link:hover {
+  opacity: 0.7;
+}
+
+@media only screen and (max-width: 900px) {
+  .certs-section {
+    padding: 50px 0;
+  }
+
+  .certs-section h2 {
+    font-size: 40px;
+    margin-bottom: 32px;
+  }
+
+  .certs-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,45 @@
+.tech-pills-section {
+  margin: auto;
+  padding: 80px 0 40px;
+  position: relative;
+  z-index: 2;
+  background-color: var(--backgroundColor);
+}
+
+.tech-pills-section h2 {
+  font-size: 70px;
+  font-weight: 500;
+  margin: 0 0 40px;
+}
+
+.tech-pills-section h2 span {
+  color: var(--accentColor);
+}
+
+.tech-pills {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tech-pills li {
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  font-size: 16px;
+  letter-spacing: 0.4px;
+}
+
+@media only screen and (max-width: 900px) {
+  .tech-pills-section {
+    padding: 50px 0;
+  }
+
+  .tech-pills-section h2 {
+    font-size: 40px;
+    margin-bottom: 24px;
+  }
+}

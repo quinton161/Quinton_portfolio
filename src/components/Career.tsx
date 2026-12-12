@@ -1,65 +1,27 @@
 import "./styles/Career.css";
-const Career = () => {
-  return (
-    <div className="career-section section-container">
-      <div className="career-container">
-        <h2>
-          My career <span>&</span>
-          <br /> experience
-        </h2>
-        <div className="career-info">
-          <div className="career-timeline">
-            <div className="career-dot"></div>
-          </div>
-          <div className="career-info-box">
-            <div className="career-info-in">
-              <div className="career-role">
-                <h4>JNR Software Developer</h4>
-                <h5>Uncommon.org</h5>
-              </div>
-              <h3>2024–NOW</h3>
-            </div>
-            <p>
-              Front-end and back-end development of responsive, user-friendly
-              web applications, including Uncommon Attendance — a React +
-              Convex time-tracking app with live presence, weekly/monthly
-              views, and session-based timesheets, deployed on Vercel.
-              Migrated core products from Firebase to Convex, focusing on
-              clean UI, performance, and maintainable code.
-            </p>
-          </div>
-          <div className="career-info-box">
-            <div className="career-info-in">
-              <div className="career-role">
-                <h4>Intern</h4>
-                <h5>Platinum IT Solutions</h5>
-              </div>
-              <h3>2024</h3>
-            </div>
-            <p>
-              IT internship in Bulawayo, Zimbabwe, gaining hands-on experience
-              in technical support and IT operations.
-            </p>
-          </div>
-          <div className="career-info-box">
-            <div className="career-info-in">
-              <div className="career-role">
-                <h4>Freelance Web Developer</h4>
-                <h5>Web Dev & IT Support</h5>
-              </div>
-              <h3>—</h3>
-            </div>
-            <p>
-              Design and build responsive websites for clients — from landing
-              pages to full business sites — alongside IT support and
-              automation services. Self-taught through freeCodeCamp (Front
-              End Development, Responsive Web Design, JavaScript Algorithms &
-              Data Structures, Back End Development and APIs).
-            </p>
-          </div>
-        </div>
-      </div>
+const experiences = [
+  {role: "Junior Software Developer", company: "Uncommon.org", period: "Oct 2025 – Present",
+    responsibilities: [
+      "Build and maintain web applications with React, TypeScript, Next.js and Convex.",
+      "Built Uncommon Attendance with live check-in/out, presence tracking and timesheet reporting.",
+      "Migrated its backend from Firebase to Convex, using four core functions for check-in, check-out, online users and user history.",
+      "Teach software development concepts and mentor learners alongside engineering work."],
+    technologies: ["React", "TypeScript", "Next.js", "Convex", "Firebase"]},
+  {role: "Junior Developer Intern", company: "Platinum IT Solutions", period: "Jun – Aug 2025",
+    responsibilities: ["Completed a software development internship, gaining hands-on experience with web development fundamentals and professional engineering workflows."],
+    technologies: ["Web Development", "Software Development"]}
+];
+const Career = () => (
+  <section className="career-section section-container" id="experience">
+    <div className="career-container"><h2>Experience</h2>
+      <div className="career-timeline-list">{experiences.map((exp) => (
+        <article key={exp.company} className="career-entry">
+          <div className="career-entry-header"><div className="career-role"><h4>{exp.role}</h4><h5>{exp.company}</h5></div><span className="career-period">{exp.period}</span></div>
+          <ul className="career-responsibilities">{exp.responsibilities.map((item) => <li key={item}>{item}</li>)}</ul>
+          <div className="career-tech-used">{exp.technologies.map((tech) => <span key={tech} className="career-tech-tag">{tech}</span>)}</div>
+        </article>
+      ))}</div>
     </div>
-  );
-};
+  </section>
+);
 export default Career;

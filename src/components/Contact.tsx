@@ -1,69 +1,22 @@
-import { MdArrowOutward, MdCopyright } from "react-icons/md";
 import "./styles/Contact.css";
-
-const Contact = () => {
-  return (
-    <div className="contact-section section-container" id="contact">
-      <div className="contact-container">
-        <h3>Contact</h3>
-        <div className="contact-flex">
-          <div className="contact-box">
-            <h4>Connect</h4>
-            <p>
-              <a
-                href="https://www.linkedin.com/in/quinton-ndlovu-40b559341"
-                target="_blank"
-                rel="noreferrer"
-                data-cursor="disable"
-              >
-                LinkedIn — quinton-ndlovu
-              </a>
-            </p>
-            <h4>Website</h4>
-            <p>
-              <a
-                href="https://quintonndlovu.tech"
-                target="_blank"
-                rel="noreferrer"
-                data-cursor="disable"
-              >
-                quintonndlovu.tech
-              </a>
-            </p>
-          </div>
-          <div className="contact-box">
-            <h4>Social</h4>
-            <a
-              href="https://github.com/quinton161"
-              target="_blank"
-              rel="noreferrer"
-              data-cursor="disable"
-              className="contact-social"
-            >
-              GitHub <MdArrowOutward />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/quinton-ndlovu-40b559341"
-              target="_blank"
-              rel="noreferrer"
-              data-cursor="disable"
-              className="contact-social"
-            >
-              LinkedIn <MdArrowOutward />
-            </a>
-          </div>
-          <div className="contact-box">
-            <h2>
-              Designed and Developed <br /> by <span>Quinton Ndlovu</span>
-            </h2>
-            <h5>
-              <MdCopyright /> 2026
-            </h5>
-          </div>
-        </div>
-      </div>
+const Contact = () => (
+  <section className="contact-section section-container" id="contact">
+    <div className="contact-cta">
+      <h3>Let's discuss your engineering team.</h3>
+      <p>Open to frontend and full-stack developer roles, remote contracts and scoped web projects.</p>
+      <a href="mailto:quintonndlovu161@gmail.com?subject=Development%20opportunity" className="btn-primary">Email Quinton</a>
     </div>
-  );
-};
-
+    <div className="contact-container">
+      <h3>Get in touch</h3>
+      <p className="contact-lead">Based in Victoria Falls, Zimbabwe (UTC+2). Include the role or project, location requirements and a brief description of your team.</p>
+      <p className="contact-email"><a href="mailto:quintonndlovu161@gmail.com">quintonndlovu161@gmail.com</a></p>
+      <div className="site-footer">
+        <a href="https://github.com/quinton161" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/quinton-ndlovu-40b559341" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        <a href="/resume/Quinton_Ndlovu_Resume.pdf" target="_blank" rel="noreferrer">CV (PDF) ↗</a>
+      </div>
+      <p>Quinton Ndlovu © {new Date().getFullYear()}</p>
+    </div>
+  </section>
+);
 export default Contact;

@@ -1,52 +1,10 @@
 import { useState, useEffect, useRef, useCallback } from "react";
+import { Link } from "react-router-dom";
 import "./styles/Work.css";
 import { gsap } from "gsap";
 import { MdArrowBack, MdArrowForward, MdArrowOutward } from "react-icons/md";
-
-const projects = [
-  {
-    title: "Uncommon Attendance",
-    category: "Team Time-Tracking App",
-    tools: "React, TypeScript, Convex, Real-time Presence, Vercel",
-    image: "/images/uncommon.png",
-    link: "https://uncommonattendance.vercel.app",
-  },
-  {
-    title: "Suburbia Skates",
-    category: "Skateboarding Brand & Store",
-    tools: "React, Next.js, Responsive Design, E-commerce",
-    image: "/images/Suburbian.png",
-    link: "https://suburbia-skates.vercel.app",
-  },
-  {
-    title: "Bakers Inn",
-    category: "Bakery Brand Website",
-    tools: "React, TypeScript, Modern UI, Vercel",
-    image: "/images/bakers%20inn.png",
-    link: "https://bakersinn.vercel.app",
-  },
-  {
-    title: "Africa Boxing Hub",
-    category: "Sports & Events Platform",
-    tools: "React, Next.js, Responsive Design, Vercel",
-    image: "/images/africa.png",
-    link: "https://africa-boxing-hub.vercel.app",
-  },
-  {
-    title: "Scrubworx Cleaning",
-    category: "Cleaning Services Business Site",
-    tools: "React, TypeScript, Landing Page, Vercel",
-    image: "/images/scrubworx.png",
-    link: "https://scrubworx-cleaning-website.vercel.app",
-  },
-  {
-    title: "TechConnect",
-    category: "Tech Community Platform",
-    tools: "React, Next.js, Full-Stack, Vercel",
-    image: "/images/techconnect.png",
-    link: "https://techconnect-two.vercel.app",
-  },
-];
+import { FaGithub } from "react-icons/fa";
+import projects from "../data/projects";
 
 const CARD_OFFSET = 390; // horizontal distance between card centers (px)
 
@@ -118,7 +76,7 @@ const Work = () => {
     <div className="work-section" id="work">
       <div className="work-container section-container">
         <h2>
-          My <span>Work</span>
+          Featured <span>Projects</span>
         </h2>
 
         <div className="work-carousel-outer">
@@ -136,7 +94,7 @@ const Work = () => {
           <div className="work-stage">
             {projects.map((project, index) => (
               <div
-                key={index}
+                key={project.slug}
                 ref={(el) => { cardsRef.current[index] = el; }}
                 className={`work-card ${index === currentIndex ? "work-card-active" : ""}`}
                 onClick={() => goToIndex(index)}
@@ -145,7 +103,7 @@ const Work = () => {
                 <div className="work-card-img">
                   <img src={project.image} alt={project.title} />
                   <a
-                    href={project.link}
+                    href={project.live}
                     target="_blank"
                     rel="noreferrer"
                     className="work-card-visit"
@@ -162,9 +120,46 @@ const Work = () => {
                   <span className="work-card-num">0{index + 1}</span>
                   <h3 className="work-card-title">{project.title}</h3>
                   <p className="work-card-cat">{project.category}</p>
+                  <p className="work-card-desc">{project.description}</p>
                   <div className="work-card-tools">
                     <span>Tools &amp; Stack</span>
-                    <p>{project.tools}</p>
+                    <div className="work-card-tech-tags">
+                      {project.technologies.map((tech) => (
+                        <span key={tech} className="work-tech-tag">{tech}</span>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="work-card-links">
+                    <Link
+                      to={`/projects/${project.slug}`}
+                      className="work-link-btn"
+                      data-cursor="disable"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      View Details
+                    </Link>
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="work-link-btn"
+                      data-cursor="disable"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      Live Demo <MdArrowOutward />
+                    </a>
+                    {project.github && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="work-link-btn"
+                        data-cursor="disable"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        GitHub <FaGithub />
+                      </a>
+                    )}
                   </div>
                 </div>
               </div>
