@@ -21,11 +21,11 @@ const projects: Project[] = [
     title: "Uncommon Attendance",
     category: "Employment project / Uncommon.org",
     description:
-      "A staff time-tracking application with live check-in/out, presence tracking and timesheet reporting.",
+      "See who is at work and review working hours in one place. Built as part of my role at Uncommon.org.",
     problem:
-      "The application brings team check-in/out, live presence and timesheet history into one interface.",
+      "A team needs to know who has checked in and be able to look back over working hours. This application brings those everyday questions into one place.",
     solution:
-      "My work included the React/TypeScript interface and migration from Firebase to Convex. Four core serverless functions handle checkIn, checkOut, getOnlineUsers and getUserHistory.",
+      "I worked on both the user-facing screens and the attendance workflow behind them. People can check in and out, see live presence and review their timesheet history. I also migrated the backend from Firebase to Convex as part of that work.",
     features: [
 
       "Live check-in and check-out",
@@ -49,7 +49,7 @@ const projects: Project[] = [
     title: "Suburbia Skates",
     category: "Portfolio build (not commissioned)",
     description:
-      "A skateboarding brand website with a product showcase, responsive layout, and modern e-commerce UI patterns.",
+      "An interactive skateboard showcase exploring how motion and product visuals can give a website personality.",
     problem:
       "This portfolio build explores an animated skateboard product showcase. It is not a commissioned client website.",
     solution:
@@ -76,7 +76,7 @@ const projects: Project[] = [
     title: "Bakers Inn",
     category: "Portfolio build (not commissioned)",
     description:
-      "A bakery brand website built with React and TypeScript, featuring a modern UI and responsive layout as a portfolio exercise.",
+      "A bakery website concept exploring clear product presentation and an inviting visual identity.",
     problem:
       "A portfolio website exercise using the Bakers Inn brand as a design subject. This was not commissioned by or affiliated with Bakers Inn.",
     solution:
@@ -103,7 +103,7 @@ const projects: Project[] = [
     title: "Africa Boxing Hub",
     category: "Portfolio build (not commissioned)",
     description:
-      "A sports and events platform for African boxing, built with React and Next.js for fast content delivery and responsive access.",
+      "A portfolio concept for bringing boxing events, news and fighter information into an easy-to-browse website.",
     problem:
       "A portfolio exercise exploring how boxing events, news and fighter information could be organised. It is not a commissioned platform.",
     solution:
@@ -130,7 +130,7 @@ const projects: Project[] = [
     title: "Scrubworx Cleaning",
     category: "Portfolio build (not commissioned)",
     description:
-      "A landing page for a cleaning services business, designed to convert visitors into customers with clear messaging and a strong call to action.",
+      "A cleaning-service website concept that puts services and the next step for making an enquiry front and centre.",
     problem:
       "A portfolio exercise exploring a cleaning-service landing page and clear enquiry paths. It is not paid client work.",
     solution:
@@ -157,7 +157,7 @@ const projects: Project[] = [
     title: "TechConnect",
     category: "Portfolio build (not commissioned)",
     description:
-      "A tech community platform built with React and Next.js, connecting developers and tech enthusiasts through shared content and events.",
+      "A community website concept for discovering technology events, resources and shared interests.",
     problem:
       "A portfolio exercise exploring content, resources and events for a technology community. It is not a commissioned community platform.",
     solution:

@@ -4,28 +4,28 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const pillars = [
   {
-    title: "Full-Stack",
-    subtitle: "Product, end to end",
-    body: "I ship complete web apps — UI, APIs, data, and deploy — so a feature is usable, not just designed.",
-    tags: ["React", "Next.js", "Convex", "Vercel"],
+    title: "Build it",
+    subtitle: "Turn an idea into something people can try",
+    body: "I work on the screens, the behaviour behind them and the steps needed to get a web application online.",
+    tags: ["Web applications", "Internal tools", "Working products"],
   },
   {
-    title: "Frontend",
-    subtitle: "Interfaces people actually use",
-    body: "Responsive, fast interfaces with TypeScript and a bias for clarity, motion, and performance.",
-    tags: ["TypeScript", "React", "CSS", "Accessibility"],
+    title: "Simplify it",
+    subtitle: "Make everyday tasks easier to handle",
+    body: "My attendance work brings check-ins, live presence and working-hour history together so a team can find what it needs in one place.",
+    tags: ["Everyday workflows", "Useful information", "Clear next steps"],
   },
   {
-    title: "Backend",
-    subtitle: "APIs and real-time data",
-    body: "Auth, databases, and live updates. I care about clean models and code that stays maintainable.",
-    tags: ["Node.js", "Python", "MongoDB", "Firebase"],
+    title: "Shape it",
+    subtitle: "Give people an experience they understand",
+    body: "I combine interface design with development, thinking about how a page reads, how it behaves and how people move through it.",
+    tags: ["Websites", "Interface design", "Interactive experiences"],
   },
   {
-    title: "Interactive",
-    subtitle: "Experiences, not pages",
-    body: "3D, presence, and motion when they serve the product — from this portfolio to live team tools.",
-    tags: ["Three.js", "GSAP", "Realtime", "WebGL"],
+    title: "Explain it",
+    subtitle: "Help people understand the work",
+    body: "As a development instructor, I explain ideas, answer questions and guide learners through problems. I bring that same approach to working with a team.",
+    tags: ["Teaching", "Mentoring", "Communication"],
   },
 ];
 
@@ -57,9 +57,9 @@ const WhatBuild = () => {
     <div className="whatIDO" id="what-build">
       <div className="what-box">
         <h2>
-          W<span className="hat-h2">HAT</span>
+          H<span className="hat-h2">OW</span>
           <div>
-            I<span className="do-h2"> BUILD</span>
+            I<span className="do-h2"> HELP</span>
           </div>
         </h2>
       </div>
@@ -120,7 +120,7 @@ const WhatBuild = () => {
                 <h3>{pillar.title}</h3>
                 <h4>{pillar.subtitle}</h4>
                 <p>{pillar.body}</p>
-                <h5>Skillset & tools</h5>
+                <h5>Where this helps</h5>
                 <div className="what-content-flex">
                   {pillar.tags.map((tag) => (
                     <div key={tag} className="what-tags">

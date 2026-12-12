@@ -121,14 +121,6 @@ const Work = () => {
                   <h3 className="work-card-title">{project.title}</h3>
                   <p className="work-card-cat">{project.category}</p>
                   <p className="work-card-desc">{project.description}</p>
-                  <div className="work-card-tools">
-                    <span>Tools &amp; Stack</span>
-                    <div className="work-card-tech-tags">
-                      {project.technologies.map((tech) => (
-                        <span key={tech} className="work-tech-tag">{tech}</span>
-                      ))}
-                    </div>
-                  </div>
                   <div className="work-card-links">
                     <Link
                       to={`/projects/${project.slug}`}
@@ -136,7 +128,7 @@ const Work = () => {
                       data-cursor="disable"
                       onClick={(e) => e.stopPropagation()}
                     >
-                      View Details
+                      Explore the project
                     </Link>
                     <a
                       href={project.live}

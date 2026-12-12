@@ -2,9 +2,9 @@ import "./styles/Career.css";
 const experiences = [
   {role: "Junior Software Developer", company: "Uncommon.org", period: "Oct 2025 – Present",
     responsibilities: [
-      "Build and maintain web applications with React, TypeScript, Next.js and Convex.",
-      "Built Uncommon Attendance with live check-in/out, presence tracking and timesheet reporting.",
-      "Migrated its backend from Firebase to Convex, using four core functions for check-in, check-out, online users and user history.",
+      "Build and maintain web applications for the organisation alongside teaching software development.",
+      "Built a staff attendance tool so a team can see who has checked in and review working hours in one place.",
+      "Reworked the attendance application behind the scenes and redesigned its interface, covering check-in, check-out and attendance history.",
       "Teach software development concepts and mentor learners alongside engineering work."],
     technologies: ["React", "TypeScript", "Next.js", "Convex", "Firebase"]},
   {role: "Junior Developer Intern", company: "Platinum IT Solutions", period: "Jun – Aug 2025",
